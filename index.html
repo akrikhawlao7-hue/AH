@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Message pour Ahlam</title>
+  <style>
+    body {
+      background: #f2e6d9; /* beige doux */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: "Georgia", serif;
+      margin: 0;
+    }
+
+    .intro {
+      text-align: center;
+    }
+
+    button {
+      background: #d67b82;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #c55f72;
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .music-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #a33;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .music-link:hover {
+      text-decoration: underline;
+    }
+
+    .card {
+      background: #fffdf5;
+      border: 2px solid #8b5e3c;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 400px;
+      padding: 25px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card.show {
+      animation: popIn 0.45s ease forwards;
+    }
+
+    .letter {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.5s ease, max-height 0.5s ease;
+    }
+
+    .letter.show {
+      opacity: 1;
+      max-height: 420px;
+    }
+
+    .card h2 {
+      color: #a33;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: #4b2c20;
+      line-height: 1.6;
+    }
+
+    .heart {
+      font-size: 40px;
+      color: red;
+      margin-top: 15px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <button id="showCardBtn">HEEY AHLAM</button>
+  </div>
+
+  <div class="card hidden" id="card">
+    <h2>💌 Pour Ahlam</h2>
+    <div class="letter hidden" id="letter">
+      <p>
+        Je veux te dire que je suis désolée pour ce qui s’est passé.<br>
+        J’étais en colère et j’ai dit des choses que je n’aurais jamais dû dire.<br><br>
+        Tu comptes beaucoup pour moi, et je ne veux pas que cette dispute abîme notre relation.<br>
+        Je sais que parfois je minimise ce que tu ressens, mais ce n’est pas par manque de sincérité.<br><br>
+        Je tiens à toi et je veux qu’on reparte sur de bonnes bases. 💛
+      </p>
+      <div class="heart">❤</div>
+    </div>
+    <button id="showLetterBtn">Ouvre la lettre</button>
+    <div>
+      <a class="music-link" id="musicLink" href="https://www.youtube.com/results?search_query=Tamer+Ashour+OLOLO+SAMAHE" target="_blank">Écoute OLOLO SAMAHE</a>
+    </div>
+  </div>
+
+  <audio id="song" preload="none" playsinline>
+    <source src="song/ololo-samahe.mp3" type="audio/mpeg">
+    Ton navigateur ne supporte pas l’élément audio.
+  </audio>
+
+  <script>
+    const showCardBtn = document.getElementById('showCardBtn');
+    const card = document.getElementById('card');
+    const showLetterBtn = document.getElementById('showLetterBtn');
+    const letter = document.getElementById('letter');
+
+    const song = document.getElementById('song');
+    const musicLink = document.getElementById('musicLink');
+
+    showCardBtn.addEventListener('click', () => {
+      card.classList.remove('hidden');
+      card.classList.add('show');
+      showCardBtn.textContent = 'La carte est là 💕';
+      showCardBtn.disabled = true;
+
+      musicLink.textContent = 'Clic ici si la musique ne démarre pas';
+      if (song) {
+        song.play().catch(() => {
+          // la lecture peut être bloquée par le navigateur
+        });
+      }
+    });
+
+    showLetterBtn.addEventListener('click', () => {
+      letter.classList.remove('hidden');
+      setTimeout(() => letter.classList.add('show'), 10);
+      showLetterBtn.textContent = 'Lettre ouverte ✨';
+      showLetterBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
